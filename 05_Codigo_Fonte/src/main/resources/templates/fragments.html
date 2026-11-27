@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(titulo)">
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${titulo} + ' - Mercadinho Fapa'">Mercadinho Fapa</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav th:fragment="nav" class="nav">
+  <strong>Mercadinho Fapa</strong>
+  <a sec:authorize="hasRole('RH')" th:href="@{/rh/funcionarios}">Funcionários</a>
+  <a sec:authorize="hasRole('RH')" th:href="@{/rh/folhas}">Folhas de pagamento</a>
+  <a th:href="@{/meu}">Meu salário</a>
+  <form th:action="@{/logout}" method="post" style="margin-left:auto">
+    <button type="submit">Sair (<span sec:authentication="name">user</span>)</button>
+  </form>
+</nav>
+<div th:fragment="msgs">
+  <p class="erro" th:if="${erro}" th:text="${erro}"></p>
+  <p class="ok" th:if="${sucesso}" th:text="${sucesso}"></p>
+</div>
+</body>
+</html>

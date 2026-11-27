@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head th:replace="~{fragments :: head('Demonstrativo')}"></head>
+<body>
+<div th:replace="~{fragments :: nav}"></div>
+<main>
+  <h1>Demonstrativo de <span th:text="${@fmt.periodo(item.folha.mes, item.folha.ano)}"></span></h1>
+  <table>
+    <tr><th>Funcionário</th><td th:text="${item.nomeRegistrado}"></td></tr>
+    <tr><th>Categoria</th><td th:text="${item.categoriaRegistrada.label}"></td></tr>
+    <tr><th>Salário-base</th><td th:text="${@fmt.money(item.salarioBase)}"></td></tr>
+    <tr th:if="${item.totalVendas != null}"><th>Total de vendas</th><td th:text="${@fmt.money(item.totalVendas)}"></td></tr>
+    <tr th:if="${item.percentualComissao != null}"><th>Percentual de comissão</th><td th:text="${item.percentualComissao} + '%'"></td></tr>
+    <tr th:if="${item.valorComissao != null}"><th>Valor da comissão</th><td th:text="${@fmt.money(item.valorComissao)}"></td></tr>
+    <tr th:if="${item.quantidadeProduzida != null}"><th>Quantidade produzida</th><td th:text="${item.quantidadeProduzida}"></td></tr>
+    <tr th:if="${item.valorUnitario != null}"><th>Valor unitário</th><td th:text="${@fmt.money(item.valorUnitario)}"></td></tr>
+    <tr th:if="${item.valorProducao != null}"><th>Valor da produção</th><td th:text="${@fmt.money(item.valorProducao)}"></td></tr>
+    <tr><th>Remuneração final</th><td><strong th:text="${@fmt.money(item.remuneracaoFinal)}"></strong></td></tr>
+  </table>
+  <p><small>O sistema não realiza cálculo automático de impostos, contribuições ou descontos.</small></p>
+  <a class="btn sec" th:href="@{/meu}">Voltar</a>
+</main>
+</body>
+</html>

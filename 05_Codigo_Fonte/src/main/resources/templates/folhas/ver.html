@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head th:replace="~{fragments :: head('Folha')}"></head>
+<body>
+<div th:replace="~{fragments :: nav}"></div>
+<main>
+  <h1>Folha de <span th:text="${@fmt.periodo(folha.mes, folha.ano)}"></span></h1>
+  <div th:replace="~{fragments :: msgs}"></div>
+  <div style="overflow-x:auto">
+  <table>
+    <tr><th>Matrícula</th><th>Nome</th><th>Categoria</th><th>Salário-base</th><th>Vendas</th><th>%</th><th>Comissão</th>
+        <th>Qtd.</th><th>Vl. unit.</th><th>Produção</th><th>Remuneração final</th></tr>
+    <tr th:each="i : ${folha.itens}">
+      <td th:text="${i.matriculaRegistrada}"></td><td th:text="${i.nomeRegistrado}"></td>
+      <td th:text="${i.categoriaRegistrada.label}"></td><td th:text="${@fmt.money(i.salarioBase)}"></td>
+      <td th:text="${i.totalVendas != null} ? ${@fmt.money(i.totalVendas)} : '—'"></td>
+      <td th:text="${i.percentualComissao != null} ? ${i.percentualComissao} : '—'"></td>
+      <td th:text="${i.valorComissao != null} ? ${@fmt.money(i.valorComissao)} : '—'"></td>
+      <td th:text="${i.quantidadeProduzida != null} ? ${i.quantidadeProduzida} : '—'"></td>
+      <td th:text="${i.valorUnitario != null} ? ${@fmt.money(i.valorUnitario)} : '—'"></td>
+      <td th:text="${i.valorProducao != null} ? ${@fmt.money(i.valorProducao)} : '—'"></td>
+      <td><strong th:text="${@fmt.money(i.remuneracaoFinal)}"></strong></td>
+    </tr>
+    <tr><th colspan="10" class="right">Total da folha</th><th th:text="${@fmt.money(folha.valorTotal)}"></th></tr>
+  </table>
+  </div>
+  <a class="btn sec" th:href="@{/rh/folhas}">Voltar</a>
+</main>
+</body>
+</html>

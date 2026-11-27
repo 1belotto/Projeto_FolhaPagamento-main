@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head th:replace="~{fragments :: head('Login')}"></head>
+<body>
+<main class="login">
+  <h1>Mercadinho Fapa</h1>
+  <p>Sistema de Folha de Pagamento</p>
+  <p class="erro" th:if="${param.error}">Credenciais inválidas ou conta inativa.</p>
+  <p class="ok" th:if="${param.logout}">Sessão encerrada.</p>
+  <form th:action="@{/login}" method="post">
+    <label for="username">Usuário</label><input id="username" name="username" autofocus required>
+    <label for="password">Senha</label><input id="password" name="password" type="password" required>
+    <button class="btn" type="submit">Entrar</button>
+  </form>
+</main>
+</body>
+</html>

@@ -1,11 +1,11 @@
-package br.fapa.folha;
+package com.fapa.folha;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class FolhaPagamentoApplication {
+public class FolhaApplication {
     public static void main(String[] args) {
-        SpringApplication.run(FolhaPagamentoApplication.class, args);
+        SpringApplication.run(FolhaApplication.class, args);
     }
 }

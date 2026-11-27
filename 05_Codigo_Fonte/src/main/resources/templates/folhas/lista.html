@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head th:replace="~{fragments :: head('Folhas')}"></head>
+<body>
+<div th:replace="~{fragments :: nav}"></div>
+<main>
+  <h1>Folhas de pagamento</h1>
+  <div th:replace="~{fragments :: msgs}"></div>
+  <a class="btn" th:href="@{/rh/folhas/gerar}">Gerar nova folha</a>
+  <table>
+    <tr><th>Período</th><th>Funcionários</th><th>Total da folha</th><th>Gerada em</th><th></th></tr>
+    <tr th:each="f : ${folhas}">
+      <td th:text="${@fmt.periodo(f.mes, f.ano)}"></td><td th:text="${#lists.size(f.itens)}"></td>
+      <td th:text="${@fmt.money(f.valorTotal)}"></td>
+      <td th:text="${#temporals.format(f.dataGeracao,'dd/MM/yyyy')}"></td>
+      <td><a th:href="@{/rh/folhas/{id}(id=${f.id})}">Abrir</a></td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(folhas)}"><td colspan="5">Nenhuma folha gerada.</td></tr>
+  </table>
+</main>
+</body>
+</html>

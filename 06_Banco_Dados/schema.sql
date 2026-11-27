@@ -1,46 +1,52 @@
--- Schema inicial do Mercadinho Fapa
--- Execute em um banco de desenvolvimento/teste, após criá-lo no PostgreSQL.
+-- Script de referência (PostgreSQL). Em execução normal o Hibernate cria/atualiza as tabelas (ddl-auto=update).
+-- CREATE DATABASE folha_fapa;
 
-CREATE TABLE IF NOT EXISTS cargo (
+CREATE TABLE funcionarios (
     id BIGSERIAL PRIMARY KEY,
-    nome VARCHAR(30) NOT NULL UNIQUE,
-    salario_inicial NUMERIC(10,2) NOT NULL CHECK (salario_inicial > 0)
+    matricula VARCHAR(20) NOT NULL UNIQUE,
+    nome_completo VARCHAR(150) NOT NULL,
+    cargo VARCHAR(20) NOT NULL CHECK (cargo IN ('GERENTE','CAIXA','REPOSITOR','RH')),
+    categoria VARCHAR(20) NOT NULL CHECK (categoria IN ('PADRAO','COMISSIONADO','POR_PRODUCAO')),
+    data_admissao DATE NOT NULL,
+    salario_base NUMERIC(12,2) NOT NULL CHECK (salario_base >= 0),
+    percentual_comissao NUMERIC(7,2) CHECK (percentual_comissao IS NULL OR percentual_comissao > 0),
+    valor_unitario_producao NUMERIC(12,2) CHECK (valor_unitario_producao IS NULL OR valor_unitario_producao > 0),
+    ativo BOOLEAN NOT NULL DEFAULT TRUE
 );
 
-CREATE TABLE IF NOT EXISTS colaborador (
+CREATE TABLE usuarios (
     id BIGSERIAL PRIMARY KEY,
-    nome VARCHAR(100) NOT NULL,
-    data_admissao DATE NOT NULL CHECK (data_admissao <= CURRENT_DATE),
-    salario_base NUMERIC(10,2) NOT NULL CHECK (salario_base > 0),
-    status VARCHAR(7) NOT NULL DEFAULT 'ATIVO' CHECK (status IN ('ATIVO', 'INATIVO')),
-    id_cargo BIGINT NOT NULL REFERENCES cargo(id)
+    nome_usuario VARCHAR(50) NOT NULL UNIQUE,
+    senha_hash VARCHAR(255) NOT NULL,
+    perfil VARCHAR(20) NOT NULL CHECK (perfil IN ('RH','FUNCIONARIO')),
+    ativo BOOLEAN NOT NULL DEFAULT TRUE,
+    funcionario_id BIGINT UNIQUE REFERENCES funcionarios(id)
 );
 
-CREATE TABLE IF NOT EXISTS usuario (
+CREATE TABLE folhas_pagamento (
     id BIGSERIAL PRIMARY KEY,
-    id_colaborador BIGINT NOT NULL UNIQUE REFERENCES colaborador(id),
-    login VARCHAR(50) NOT NULL UNIQUE,
-    senha_hash VARCHAR(100) NOT NULL,
-    perfil VARCHAR(12) NOT NULL CHECK (perfil IN ('RH', 'FUNCIONARIO'))
+    mes INTEGER NOT NULL CHECK (mes BETWEEN 1 AND 12),
+    ano INTEGER NOT NULL,
+    valor_total NUMERIC(14,2) NOT NULL,
+    data_geracao DATE NOT NULL,
+    CONSTRAINT uk_folha_periodo UNIQUE (mes, ano)
 );
 
-CREATE TABLE IF NOT EXISTS folha (
+CREATE TABLE itens_folha (
     id BIGSERIAL PRIMARY KEY,
-    mes SMALLINT NOT NULL CHECK (mes BETWEEN 1 AND 12),
-    ano SMALLINT NOT NULL CHECK (ano BETWEEN 2000 AND 2100),
-    data_geracao TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    total NUMERIC(12,2) NOT NULL CHECK (total >= 0),
-    CONSTRAINT uq_folha_periodo UNIQUE (mes, ano)
+    folha_id BIGINT NOT NULL REFERENCES folhas_pagamento(id),
+    funcionario_id BIGINT NOT NULL REFERENCES funcionarios(id),
+    matricula_registrada VARCHAR(255),
+    nome_registrado VARCHAR(255),
+    cargo_registrado VARCHAR(255),
+    categoria_registrada VARCHAR(20),
+    salario_base NUMERIC(12,2),
+    total_vendas NUMERIC(14,2),
+    percentual_comissao NUMERIC(7,2),
+    valor_comissao NUMERIC(12,2),
+    quantidade_produzida INTEGER,
+    valor_unitario NUMERIC(12,2),
+    valor_producao NUMERIC(12,2),
+    remuneracao_final NUMERIC(12,2) NOT NULL
 );
-
-CREATE TABLE IF NOT EXISTS folha_item (
-    id BIGSERIAL PRIMARY KEY,
-    id_folha BIGINT NOT NULL REFERENCES folha(id),
-    id_colaborador BIGINT NOT NULL REFERENCES colaborador(id),
-    nome_colaborador VARCHAR(100) NOT NULL,
-    nome_cargo VARCHAR(30) NOT NULL,
-    salario_base NUMERIC(10,2) NOT NULL CHECK (salario_base > 0),
-    remuneracao NUMERIC(10,2) NOT NULL CHECK (remuneracao > 0),
-    CONSTRAINT ck_item_remuneracao_salario CHECK (remuneracao = salario_base),
-    CONSTRAINT uq_folha_colaborador UNIQUE (id_folha, id_colaborador)
-);
+-- Os usuários iniciais (rh, joao, ana, pedro; senha Fapa@2026) são criados pela aplicação na primeira execução.

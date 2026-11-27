@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head th:replace="~{fragments :: head('Gerar folha')}"></head>
+<body>
+<div th:replace="~{fragments :: nav}"></div>
+<main>
+  <h1>Gerar folha mensal</h1>
+  <div th:replace="~{fragments :: msgs}"></div>
+  <form th:action="@{/rh/folhas/gerar}" method="post">
+    <label>Mês</label><input type="number" name="mes" min="1" max="12" th:value="${mes}" required>
+    <label>Ano</label><input type="number" name="ano" min="2000" max="2100" th:value="${ano}" required>
+    <h3>Funcionários ativos incluídos</h3>
+    <p th:if="${#lists.isEmpty(ativos)}" class="erro">Não há funcionários ativos para inclusão na folha.</p>
+    <table th:unless="${#lists.isEmpty(ativos)}">
+      <tr><th>Matrícula</th><th>Nome</th><th>Categoria</th><th>Salário-base</th><th>Dado variável do período</th></tr>
+      <tr th:each="f : ${ativos}">
+        <td th:text="${f.matricula}"></td><td th:text="${f.nomeCompleto}"></td>
+        <td th:text="${f.categoria.label}"></td><td th:text="${@fmt.money(f.salarioBase)}"></td>
+        <td>
+          <input th:if="${f.categoria.name()=='COMISSIONADO'}" type="number" step="0.01" min="0" placeholder="Total de vendas (R$)"
+                 th:name="'vendas_' + ${f.id}" th:value="${valores['vendas_' + f.id]}">
+          <input th:if="${f.categoria.name()=='POR_PRODUCAO'}" type="number" step="1" min="0" placeholder="Quantidade produzida"
+                 th:name="'qtd_' + ${f.id}" th:value="${valores['qtd_' + f.id]}">
+          <span th:if="${f.categoria.name()=='PADRAO'}">—</span>
+        </td>
+      </tr>
+    </table>
+    <button class="btn" type="submit" th:disabled="${#lists.isEmpty(ativos)}">Gerar folha</button>
+    <a class="btn sec" th:href="@{/rh/folhas}">Cancelar</a>
+  </form>
+</main>
+</body>
+</html>

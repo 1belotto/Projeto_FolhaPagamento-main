@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head th:replace="~{fragments :: head('Funcionário')}"></head>
+<body>
+<div th:replace="~{fragments :: nav}"></div>
+<main>
+  <h1 th:text="${f.nomeCompleto}"></h1>
+  <div th:replace="~{fragments :: msgs}"></div>
+  <table>
+    <tr><th>Matrícula</th><td th:text="${f.matricula}"></td></tr>
+    <tr><th>Cargo</th><td th:text="${f.cargo.label}"></td></tr>
+    <tr><th>Categoria</th><td th:text="${f.categoria.label}"></td></tr>
+    <tr><th>Data de admissão</th><td th:text="${#temporals.format(f.dataAdmissao,'dd/MM/yyyy')}"></td></tr>
+    <tr><th>Salário-base</th><td th:text="${@fmt.money(f.salarioBase)}"></td></tr>
+    <tr th:if="${f.percentualComissao != null}"><th>Percentual de comissão</th><td th:text="${f.percentualComissao} + '%'"></td></tr>
+    <tr th:if="${f.valorUnitarioProducao != null}"><th>Valor unitário de produção</th><td th:text="${@fmt.money(f.valorUnitarioProducao)}"></td></tr>
+    <tr><th>Status</th><td><span th:class="${f.ativo} ? 'tag on' : 'tag off'" th:text="${f.ativo} ? 'Ativo' : 'Inativo'"></span></td></tr>
+  </table>
+  <a class="btn" th:href="@{/rh/funcionarios/{id}/editar(id=${f.id})}">Editar dados</a>
+  <a class="btn sec" th:href="@{/rh/funcionarios}">Voltar</a>
+
+  <div class="box">
+    <strong>Alterar salário-base e parâmetros</strong>
+    <form th:action="@{/rh/funcionarios/{id}/salario(id=${f.id})}" method="post">
+      <label>Salário-base (R$)</label><input type="number" step="0.01" name="salarioBase" th:value="${f.salarioBase}" required>
+      <div th:if="${f.categoria.name() == 'COMISSIONADO'}"><label>Percentual de comissão (%)</label>
+        <input type="number" step="0.01" name="percentualComissao" th:value="${f.percentualComissao}"></div>
+      <div th:if="${f.categoria.name() == 'POR_PRODUCAO'}"><label>Valor unitário (R$)</label>
+        <input type="number" step="0.01" name="valorUnitarioProducao" th:value="${f.valorUnitarioProducao}"></div>
+      <button class="btn" type="submit">Salvar alteração</button>
+    </form>
+  </div>
+  <form th:action="@{/rh/funcionarios/{id}/status(id=${f.id})}" method="post">
+    <input type="hidden" name="ativo" th:value="${!f.ativo}">
+    <button type="submit" th:class="${f.ativo} ? 'btn red' : 'btn'" th:text="${f.ativo} ? 'Inativar funcionário' : 'Ativar funcionário'"></button>
+  </form>
+</main>
+</body>
+</html>
