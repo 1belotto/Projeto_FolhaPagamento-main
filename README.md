@@ -94,6 +94,12 @@ Senha de todos: `Fapa@2026`
 
 Use dados fictícios; não use senhas reais.
 
+Caso você já tenha o sistema instalado, para iniciar basta dar os seguintes comandos: 
+"%PGBIN%\pg_ctl.exe" -D %USERPROFILE%\pg-fapa\data -o "-p 5433" -l %USERPROFILE%\pg-fapa\log.txt start
+para ligar o banco.
+java -jar "C:\Users\1292512144\Downloads\Projeto_FolhaPagamento\Projeto_FolhaPagamento\target\folha-1.0.0.jar" --spring.datasource.url=jdbc:postgresql://localhost:5433/folha_fapa --spring.datasource.password=postgres
+para ligar o sistema.
+
 ### 5. Executar os testes automáticos
 ```cmd
 mvn clean test
