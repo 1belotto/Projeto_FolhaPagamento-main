@@ -75,9 +75,26 @@ set SPRING_DATASOURCE_PASSWORD=sua_senha
 ```
 
 ### 4. Executar o sistema
-```cmd
+
+Achar a pasta do projeto:
+dir /s /b C:\Users\GUILHERME\pom.xml
+
+Ativar o Java 17 nesta janela:
+set JAVA_HOME=C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot
+
+set PATH=%JAVA_HOME%\bin;%PATH%
+
+set JAVA_TOOL_OPTIONS=-Dfile.encoding=UTF-8
+
+Entrar na pasta e conferir:
+cd /d C:\Users\GUILHERME\Downloads\Projeto_FolhaPagamento\Projeto_FolhaPagamento
+
+dir pom.xml
+(O dir precisa listar o pom.xml. Se não listar, você está na pasta errada.)
+
+Rodar:
 mvn spring-boot:run
-```
+
 Aguarde a mensagem `Started FolhaApplication` e acesse **http://localhost:8080**. Para encerrar, use `Ctrl + C`.
 
 Na primeira execução, com o banco vazio, o sistema cria dados fictícios de exemplo.
