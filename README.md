@@ -50,7 +50,7 @@ cd Projeto_FolhaPagamento-main\05_Codigo_Fonte
 ```
 
 ### 2. Criar o banco de dados
-Com o PostgreSQL instalado e em execução, crie um banco vazio chamado `folha_fapa` (informe a senha do usuário `postgres` quando solicitado):
+Com o PostgreSQL instalado e em execução, abra o cmd e crie um banco vazio chamado `folha_fapa` (informe a senha do usuário `postgres` quando solicitado):
 ```cmd
 "C:\Program Files\PostgreSQL\16\bin\createdb.exe" -U postgres folha_fapa
 ```
