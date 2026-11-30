@@ -112,7 +112,7 @@ Senha de todos: `Fapa@2026`
 
 Use dados fictícios; não use senhas reais.
 
-Caso você tenha desligado o sistema, para ligar novamente basta dar os seguintes comandos no cmd:
+### Caso você tenha desligado o sistema, para ligar novamente basta dar os seguintes comandos no cmd:
 
 set JAVA_HOME=C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot
 
