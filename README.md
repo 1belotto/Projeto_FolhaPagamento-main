@@ -77,6 +77,7 @@ set SPRING_DATASOURCE_PASSWORD=sua_senha
 ### 4. Executar o sistema
 
 Achar a pasta do projeto:
+
 dir /s /b C:\Users\GUILHERME\pom.xml
 
 Ativar o Java 17 nesta janela:
@@ -111,11 +112,17 @@ Senha de todos: `Fapa@2026`
 
 Use dados fictícios; não use senhas reais.
 
-Caso você já tenha o sistema instalado, para iniciar basta dar os seguintes comandos: 
-"%PGBIN%\pg_ctl.exe" -D %USERPROFILE%\pg-fapa\data -o "-p 5433" -l %USERPROFILE%\pg-fapa\log.txt start
-para ligar o banco.
-java -jar "C:\Users\1292512144\Downloads\Projeto_FolhaPagamento\Projeto_FolhaPagamento\target\folha-1.0.0.jar" --spring.datasource.url=jdbc:postgresql://localhost:5433/folha_fapa --spring.datasource.password=postgres
-para ligar o sistema.
+Caso você tenha desligado o sistema, para ligar novamente basta dar os seguintes comandos no cmd:
+
+set JAVA_HOME=C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot
+
+set PATH=%JAVA_HOME%\bin;%PATH%
+
+set JAVA_TOOL_OPTIONS=-Dfile.encoding=UTF-8
+
+cd /d CAMINHO\DA\PASTA\DO\POM
+
+mvn spring-boot:run
 
 ### 5. Executar os testes automáticos
 ```cmd
